@@ -3,11 +3,11 @@
 """
 
 from dataclasses import dataclass
-from network.api import getActive, getName, getRegion, getMode, ping, EXCEPTIONS
-from network.client_socket import ClientSocket
-from crypto.encrypted import encrypt_message, generate_key
-from crypto.keyring import set_password, get_password
-from config import HOME, setScene
+from ..network.api import getActive, getName, getRegion, getMode, ping, EXCEPTIONS
+from ..network.client_socket import ClientSocket
+from ..crypto.encrypted import encrypt_message, generate_key
+from ..crypto.keyring import set_password, get_password
+from ..config import HOME, setScene
 
 import os
 import json

@@ -1,7 +1,7 @@
 DEBUGGING = True                # отладка (выводит в консоль сообщения об ошибках)
 DEBUGGING_REQUESTS_LOG = True   # добавляет все запросы и ответы в лог фаил
 
-from core.platform import is_android, is_ios
+from PyForge.easel.platform import is_android, is_ios
 import configparser
 import flet as ft
 import os

@@ -1,5 +1,5 @@
 from typing import Dict
-from config import LAN_PATH
+from .config import LAN_PATH
 import json
 import os
 

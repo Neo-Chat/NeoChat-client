@@ -6,9 +6,9 @@
 # то будет использована стандартное решение
 #
 
-from core.platform import is_android, is_ios, is_linux, is_macos, is_window
-from storage.logger import printLog, ERROR
-from config import NAME, HOME
+from PyForge.easel.platform import is_android, is_ios, is_linux, is_macos, is_window
+from PyForge.base.logger import printLog, ERROR
+from ..config import NAME, HOME
 import os
 import json
 import hashlib
