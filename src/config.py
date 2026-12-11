@@ -2,25 +2,9 @@ DEBUGGING = True                # отладка (выводит в консол
 DEBUGGING_REQUESTS_LOG = True   # добавляет все запросы и ответы в лог фаил
 
 from PyForge.easel.platform import is_android, is_ios
+from PyForge.font.ttf import Font
 import configparser
-import flet as ft
 import os
-
-def setScene(index: int|str) -> None:
-    global _setScene
-    return _setScene(index)
-
-def _setSceneLink(setScene):
-    global _setScene
-    _setScene = setScene
-
-def _setPage(page: ft.Page):
-    global _page
-    _page = page
-
-def getPage() -> ft.Page:
-    global _page
-    return _page
 
 def saveConfig():
     with open(CONFIG_PATH, 'w', encoding="utf-8") as f:
@@ -37,7 +21,8 @@ else:
     _APP_STORAGE = os.path.expanduser('~')
 
 HOME = os.path.join(_APP_STORAGE, "NeoChat")  # путь к корневой папке
-LOG_PATH = os.path.join(HOME, "logs") 
+ROOT = '.'
+LOG_PATH = os.path.join(HOME, "logs")
 CONFIG_PATH = os.path.join(HOME, "config.ini")
 LAN_PATH = os.path.join(HOME, "langes")  # путь к списку языков
 
@@ -49,18 +34,30 @@ if not os.path.isfile(CONFIG_PATH):
         f.write("""
 [autologin]
 is = 0
-host = 
-port = 
+host =
+port =
 
 [WINDOW]
 mode = 0
 
 width = 1000
 height = 700
+
+[FONT]
+
+text = NoticiaText-Regular.ttf
+emoji = NotoColorEmoji.ttf
 """)
 
-
-THEME_MODS = [ft.ThemeMode.LIGHT, ft.ThemeMode.DARK, ft.ThemeMode.SYSTEM]
+THEME_MODS = [1, 2, 0]
 
 CONFIG = configparser.ConfigParser()
 CONFIG.read(CONFIG_PATH)  # раньше тут было "config.ini" - неверный относительный путь
+
+PATH_FONT_TEXT = os.path.join("assets", "font", "NoticiaText-Regular.ttf")
+PATH_FONT_EMOJI = os.path.join("assets", "font", "NoticiaText-Regular.ttf")
+
+FONT_TEXT = Font(PATH_FONT_TEXT)
+FONT_EMOJI = Font(PATH_FONT_EMOJI)
+
+FONT_TEXT = Font()

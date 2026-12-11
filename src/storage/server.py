@@ -7,7 +7,7 @@ from ..network.api import getActive, getName, getRegion, getMode, ping, EXCEPTIO
 from ..network.client_socket import ClientSocket
 from ..crypto.encrypted import encrypt_message, generate_key
 from ..crypto.keyring import set_password, get_password
-from ..config import HOME, setScene
+from ..config import HOME
 
 import os
 import json
@@ -71,7 +71,7 @@ def addServer(ip: str, port: str | int) -> None:  # добавляет серв�
 
     # обновление состоянии сервера
     status = "online" if getActive(ip, port) else "offline"
-    ping = 0                    
+    ping = 0
     try:
         sed = ping(ser.ip)
         if isinstance(sed, float):
