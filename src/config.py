@@ -1,6 +1,12 @@
 DEBUGGING = True                # отладка (выводит в консоль сообщения об ошибках)
 DEBUGGING_REQUESTS_LOG = True   # добавляет все запросы и ответы в лог фаил
 
+if DEBUGGING:
+    import faulthandler
+    faulthandler.enable()
+
+
+
 from PyForge.easel.platform import is_android, is_ios
 from PyForge.font.ttf import Font
 import configparser
@@ -26,6 +32,8 @@ LOG_PATH = os.path.join(HOME, "logs")
 CONFIG_PATH = os.path.join(HOME, "config.ini")
 LAN_PATH = os.path.join(HOME, "langes")  # путь к списку языков
 
+ASSETS = os.path.join(ROOT, "assets")
+
 if not os.path.isdir(HOME):         os.makedirs(HOME)
 if not os.path.isdir(LAN_PATH):     os.makedirs(LAN_PATH)
 if not os.path.isdir(LOG_PATH):     os.makedirs(LOG_PATH)
@@ -45,8 +53,9 @@ height = 700
 
 [FONT]
 
-text = NoticiaText-Regular.ttf
+text = NotoSans-Regular.ttf
 emoji = NotoColorEmoji.ttf
+path = fonts
 """)
 
 THEME_MODS = [1, 2, 0]
@@ -54,10 +63,11 @@ THEME_MODS = [1, 2, 0]
 CONFIG = configparser.ConfigParser()
 CONFIG.read(CONFIG_PATH)  # раньше тут было "config.ini" - неверный относительный путь
 
-PATH_FONT_TEXT = os.path.join("assets", "font", "NoticiaText-Regular.ttf")
-PATH_FONT_EMOJI = os.path.join("assets", "font", "NoticiaText-Regular.ttf")
+PATH_FONS = os.path.join(ASSETS, CONFIG.get("FONT", "path", fallback="fonts"))
+
+PATH_FONT_TEXT = os.path.join(PATH_FONS, CONFIG.get("FONT", "text", fallback="NotoSans-Regular.ttf"))
+PATH_FONT_EMOJI = os.path.join(PATH_FONS, CONFIG.get("FONT", "emoji", fallback="NotoColorEmoji.ttf"))
 
 FONT_TEXT = Font(PATH_FONT_TEXT)
 FONT_EMOJI = Font(PATH_FONT_EMOJI)
 
-FONT_TEXT = Font()
