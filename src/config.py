@@ -33,6 +33,7 @@ CONFIG_PATH = os.path.join(HOME, "config.ini")
 LAN_PATH = os.path.join(HOME, "langes")  # путь к списку языков
 
 ASSETS = os.path.join(ROOT, "assets")
+IMAGES = os.path.join(ASSETS, "images")
 
 if not os.path.isdir(HOME):         os.makedirs(HOME)
 if not os.path.isdir(LAN_PATH):     os.makedirs(LAN_PATH)
@@ -53,7 +54,7 @@ height = 700
 
 [FONT]
 
-text = NotoSans-Regular.ttf
+text = arialmt.ttf
 emoji = NotoColorEmoji.ttf
 path = fonts
 """)
@@ -65,7 +66,7 @@ CONFIG.read(CONFIG_PATH)  # раньше тут было "config.ini" - неве
 
 PATH_FONS = os.path.join(ASSETS, CONFIG.get("FONT", "path", fallback="fonts"))
 
-PATH_FONT_TEXT = os.path.join(PATH_FONS, CONFIG.get("FONT", "text", fallback="NotoSans-Regular.ttf"))
+PATH_FONT_TEXT = os.path.join(PATH_FONS, CONFIG.get("FONT", "text", fallback="arialmt.ttf"))
 PATH_FONT_EMOJI = os.path.join(PATH_FONS, CONFIG.get("FONT", "emoji", fallback="NotoColorEmoji.ttf"))
 
 FONT_TEXT = Font(PATH_FONT_TEXT)
