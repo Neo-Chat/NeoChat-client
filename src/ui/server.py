@@ -54,8 +54,8 @@ class ServerMenu(Scene):
                             con.Container(page, TextLine(page, (0, 0), FONT_TEXT, getLan("server", "Server-selection"), 24), size_w=1, size_h=40, align=(0, 0.5)), # надпись
                             con.Container(page, 
                                         con.Row(page, [con.Container(page, SearchInput(page, FONT_TEXT, ""), size_w=con.FLEX),
-                                                       con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=100),
-                                                       con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=100),
+                                                       con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=150),
+                                                       con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=150),
                                                        con.Container(page, ButtonRefresh(page), size_w=50)] 
                                                 
                                                 ), size_w=1, size_h=60, align=con.TOP_LEFT, padding=10)
