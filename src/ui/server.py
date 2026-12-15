@@ -17,16 +17,15 @@ from PyForge.easel.transform import scale
 
 from .generator import LoadSVG, genStrokePanel
 
-print(getLan("server", "Server-selection"))
-
 class SearchInput(PfObjectIMG):
     def __init__(self, page, font, titl = "", *args, **kvargs):
         super().__init__(page, (0, 0), Surface((0, 0)), *args, **kvargs)
-        self.surface = scale(LoadSVG(os.path.join(IMAGES, "button", "search_24dp.svg")), (35, 35))
+        self.surface = scale(LoadSVG(os.path.join(IMAGES, "button", "search_24dp.svg")), (26, 26))
         self.input = InputLine(page, (50, 50), 200, font, ' ',  24)
+
     def draw(self, win):
         win.blit(self.img, self.left_top)
-        win.blit(self.surface, self.left_top)
+        win.blit(self.surface, (self.left+7, self.top+7))
 
     @property
     def width_height(self):
@@ -40,8 +39,11 @@ class SearchInput(PfObjectIMG):
 
 class ButtonRefresh(Button):
     def __init__(self, page):
-        surface = LoadSVG(os.path.join(IMAGES, "button", "refresh_24dp.svg"))
+        surface = scale(LoadSVG(os.path.join(IMAGES, "button", "refresh_24dp.svg")), (26, 26))
         super().__init__(page, (0, 0), surface)
+
+    def measure(self, avail_w, avail_h):
+        return self.width_height
 
 class ServerMenu(Scene):
     def __init__(self, page):
@@ -49,16 +51,16 @@ class ServerMenu(Scene):
 
         self.append(con.EmbeddedSceneAuto(page, con.Column(page, [
             con.Container(page, con.Column(page, [
-                            con.Container(page, TextLine(page, (0, 0), FONT_TEXT, getLan("server", "Server-selection"), 24), size_w=1, size_h=40, align=con.TOP_LEFT), # надпись
+                            con.Container(page, TextLine(page, (0, 0), FONT_TEXT, getLan("server", "Server-selection"), 24), size_w=1, size_h=40, align=(0, 0.5)), # надпись
                             con.Container(page, 
                                         con.Row(page, [con.Container(page, SearchInput(page, FONT_TEXT, ""), size_w=con.FLEX),
                                                        con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=100),
                                                        con.Container(page, PfObject(page, (0, 0), (0, 0)), size_w=100),
-                                                       con.Container(page, ButtonRefresh(page), size_w=35)] 
+                                                       con.Container(page, ButtonRefresh(page), size_w=50)] 
                                                 
                                                 ), size_w=1, size_h=60, align=con.TOP_LEFT, padding=10)
                             ]),
-                          size_w=1.0, size_h=100),
+                           size_w=1.0, size_h=100),
 
             con.Container(page, con.Column(page, [
                 con.Container(page, PfObject(page, (0, 0), (0, 0)),

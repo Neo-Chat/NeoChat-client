@@ -16,8 +16,8 @@ def LoadSVG(file: str) -> Surface:
         sdl2.SDL_RWclose(rwops)
         return surface
 
-def genStrokePanel(wh: tuple[int, int], colorfom = (0xFF, 0xFF, 0xFF, 0), colorStroke = (160, 202, 253)):
+def genStrokePanel(wh: tuple[int, int], colorfom = (0xFF, 0xFF, 0xFF, 0), colorStroke = (160, 202, 253), width=2, border_radius=10):
     sur = Surface(wh)
     sur.fill(colorfom)
-    rect(sur, colorStroke, (0, 0, *wh), border_radius=15, width=4)
+    rect(sur, colorStroke, (0, 0, *wh), border_radius=border_radius, width=width)
     return sur
